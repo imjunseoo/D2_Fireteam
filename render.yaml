@@ -1,0 +1,26 @@
+# Render Blueprint. 이 폴더(server.py 가 있는 곳)가 저장소 루트일 때의 설정이다.
+# 이 폴더를 더 큰 저장소의 하위 폴더로 넣었다면 아래 rootDir 줄의 주석을 풀고 그 경로를 적는다.
+# 비밀 값은 여기에 적지 않는다: sync: false 항목은 Render 대시보드에서 직접 입력한다.
+services:
+  - type: web
+    name: d2-fireteam
+    runtime: python
+    plan: free
+    # rootDir: path/to/this/folder
+    buildCommand: pip install -r requirements.txt && python server.py --hosted --prepare
+    startCommand: python server.py --hosted
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: PUBLIC_URL        # 예: https://your-app.onrender.com  (끝에 / 없이)
+        sync: false
+      - key: BUNGIE_API_KEY
+        sync: false
+      - key: BUNGIE_CLIENT_ID
+        sync: false
+      - key: BUNGIE_CLIENT_SECRET
+        sync: false
+      - key: INVITE_CODE
+        sync: false
+      - key: TOKEN_KEY
+        sync: false

@@ -1,0 +1,13 @@
+# 이 폴더만 저장소로 올릴 때 쓰는 제외 목록
+data/
+shots/
+__pycache__/
+*.pyc
+*.pem
+config.json
+tokens.json
+.env
+# 개발 도구·가상 환경
+.venv/
+venv/
+*.tmp
