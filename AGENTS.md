@@ -84,7 +84,7 @@ Local config: `config.json` with `api_key`, `client_id`, `client_secret` is read
 
 ## Gotchas
 
-- `config.json` lives one directory **above** the repo (legacy layout); error text still says `destiny/config.json`.
+- Put `config.json` in the repo folder (copy `config.example.json`); a `config.json` one directory above is used only as a fallback.
 - The "이 PC의 기존 로그인" button and `tools/collect_*.py`'s `latest_id()` depend on the original author's private `sync.py`/`tokens.json` (not included). The button hides itself when absent; pass `--from-id` to the collectors.
 - `bungie.DATA` is fixed at import time; `--data` is handled in `server.py` by setting `D2_DATA` before importing `d2`. Tests set `D2_DATA` to a temp dir before importing.
 - `tools/catalog_lib.py` always reads `data/manifest/` inside the repo (ignores `D2_DATA`).
